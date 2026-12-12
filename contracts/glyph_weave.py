@@ -14,21 +14,21 @@ WILDCARD = re.compile(r"U\+([0-9A-F]*)(\?+)")
 
 def _points(text: str) -> list[int]:
     if len(text) > 1024:
-        raise gl.UserError("Text exceeds 1024 characters")
+        raise gl.vm.UserError("Text exceeds 1024 characters")
     points = sorted({ord(char) for char in text if char not in "\r\n\t"})
     if not 1 <= len(points) <= 96 or any(0xD800 <= point <= 0xDFFF for point in points):
-        raise gl.UserError("Expected 1 to 96 distinct Unicode scalar values")
+        raise gl.vm.UserError("Expected 1 to 96 distinct Unicode scalar values")
     return points
 
 
 def _packages(packages: list[str]) -> list[str]:
     if not 1 <= len(packages) <= 8:
-        raise gl.UserError("Expected 1 to 8 pinned font packages")
+        raise gl.vm.UserError("Expected 1 to 8 pinned font packages")
     families = set()
     for package in packages:
         match = PACKAGE.fullmatch(package) if len(package) <= 72 else None
         if match is None or match[1] in families:
-            raise gl.UserError("Use one exact release per Fontsource family")
+            raise gl.vm.UserError("Use one exact release per Fontsource family")
         families.add(match[1])
     return sorted(packages)
 
@@ -52,7 +52,7 @@ def _interval(token: str) -> tuple[int, int]:
 def _coverage(package: str, points: list[int]) -> int:
     response = gl.nondet.web.get(CDN + package + "/unicode.json")
     if response.status != 200:
-        raise gl.UserError("Fontsource metadata unavailable: " + package)
+        raise gl.vm.UserError("Fontsource metadata unavailable: " + package)
     try:
         if len(response.body) > 320_000:
             raise ValueError("Metadata too large")
@@ -66,7 +66,7 @@ def _coverage(package: str, points: list[int]) -> int:
             intervals.extend(_interval(token) for token in ranges.split(","))
         intervals.sort()
     except (ValueError, TypeError):
-        raise gl.UserError("Invalid Fontsource metadata: " + package)
+        raise gl.vm.UserError("Invalid Fontsource metadata: " + package)
     mask = 0
     index = 0
     for lo, hi in intervals:
@@ -157,11 +157,11 @@ class GlyphWeave(gl.Contract):
     def project(self, key: str, text: str, copies: u8) -> dict:
         snapshot = self.get(key)
         if snapshot is None or copies not in (1, 2):
-            raise gl.UserError("Expected a published ID and one or two copies")
+            raise gl.vm.UserError("Expected a published ID and one or two copies")
         points = _points(text)
         indices = {point: i for i, point in enumerate(snapshot["points"])}
         if any(point not in indices for point in points):
-            raise gl.UserError("Text contains points outside the snapshot")
+            raise gl.vm.UserError("Text contains points outside the snapshot")
         originals = [int(mask, 16) for mask in snapshot["coverage"]]
         masks = [sum(((mask >> indices[point]) & 1) << i for i, point in enumerate(points)) for mask in originals]
         return _solve(snapshot["fonts"], points, masks, copies)
