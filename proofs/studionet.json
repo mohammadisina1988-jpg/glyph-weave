@@ -1,0 +1,169 @@
+{
+  "network": "studionet",
+  "revision": "c18cc1a6915bd68d7bfa21a276fb17d26e846d4e",
+  "source_sha256": "3510279082aa254016ffb6ebc6b671339765fe63daa90f15c9c0c61bc284b8c2",
+  "transactions": [
+    {
+      "label": "deploy",
+      "sender": "0x4bC29De94c9894bd848B6D529282C9EB7F1979C9",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0x36fbdac8cf908b3d6afce406836a947afb6bfc0326338513f26c6adfe538a65a",
+      "hash": "0x36fbdac8cf908b3d6afce406836a947afb6bfc0326338513f26c6adfe538a65a",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5
+    },
+    {
+      "label": "publish",
+      "sender": "0xDe6200753369018d12a22edA0Fd66158Eb8C9A44",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0x3395f278afdc33351b8dbcc5ad63d82b535f7418284436a84e8cfa8268866ef2",
+      "hash": "0x3395f278afdc33351b8dbcc5ad63d82b535f7418284436a84e8cfa8268866ef2",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "coverage": [
+          "b",
+          "f",
+          "13",
+          "17",
+          "7"
+        ],
+        "fonts": [
+          "amiri@5.2.8",
+          "noto-sans-arabic@5.2.8",
+          "noto-sans-devanagari@5.2.8",
+          "noto-sans@5.2.8",
+          "roboto@5.2.8"
+        ],
+        "id": "643f34f09f14f45433d98f0cd836af56bb94866e554d96f64e0da4c0a28bb076",
+        "points": [
+          32,
+          65,
+          937,
+          1587,
+          2309
+        ],
+        "resilient": {
+          "example": [
+            "amiri@5.2.8",
+            "noto-sans-arabic@5.2.8",
+            "noto-sans-devanagari@5.2.8",
+            "noto-sans@5.2.8"
+          ],
+          "gaps": [],
+          "minimum": 4,
+          "optima": 1,
+          "required": [
+            "amiri@5.2.8",
+            "noto-sans-arabic@5.2.8",
+            "noto-sans-devanagari@5.2.8",
+            "noto-sans@5.2.8"
+          ]
+        },
+        "single": {
+          "example": [
+            "amiri@5.2.8",
+            "noto-sans@5.2.8"
+          ],
+          "gaps": [],
+          "minimum": 2,
+          "optima": 3,
+          "required": []
+        }
+      }
+    }
+  ],
+  "contract": "0xCc613896426DB178dad8A4347055Aab959a0ab16",
+  "readback": {
+    "snapshot": {
+      "coverage": [
+        "b",
+        "f",
+        "13",
+        "17",
+        "7"
+      ],
+      "fonts": [
+        "amiri@5.2.8",
+        "noto-sans-arabic@5.2.8",
+        "noto-sans-devanagari@5.2.8",
+        "noto-sans@5.2.8",
+        "roboto@5.2.8"
+      ],
+      "id": "643f34f09f14f45433d98f0cd836af56bb94866e554d96f64e0da4c0a28bb076",
+      "points": [
+        32,
+        65,
+        937,
+        1587,
+        2309
+      ],
+      "resilient": {
+        "example": [
+          "amiri@5.2.8",
+          "noto-sans-arabic@5.2.8",
+          "noto-sans-devanagari@5.2.8",
+          "noto-sans@5.2.8"
+        ],
+        "gaps": [],
+        "minimum": 4,
+        "optima": 1,
+        "required": [
+          "amiri@5.2.8",
+          "noto-sans-arabic@5.2.8",
+          "noto-sans-devanagari@5.2.8",
+          "noto-sans@5.2.8"
+        ]
+      },
+      "single": {
+        "example": [
+          "amiri@5.2.8",
+          "noto-sans@5.2.8"
+        ],
+        "gaps": [],
+        "minimum": 2,
+        "optima": 3,
+        "required": []
+      }
+    },
+    "projections": [
+      {
+        "text": "A Ω س",
+        "copies": 1,
+        "plan": {
+          "example": [
+            "noto-sans-arabic@5.2.8"
+          ],
+          "gaps": [],
+          "minimum": 1,
+          "optima": 1,
+          "required": [
+            "noto-sans-arabic@5.2.8"
+          ]
+        }
+      },
+      {
+        "text": "A Ω س",
+        "copies": 2,
+        "plan": {
+          "example": [
+            "amiri@5.2.8",
+            "noto-sans-arabic@5.2.8",
+            "noto-sans@5.2.8"
+          ],
+          "gaps": [],
+          "minimum": 3,
+          "optima": 2,
+          "required": [
+            "amiri@5.2.8",
+            "noto-sans-arabic@5.2.8"
+          ]
+        }
+      }
+    ]
+  }
+}

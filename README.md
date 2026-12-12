@@ -6,6 +6,8 @@
 
 [Contract](contracts/glyph_weave.py) · [Tests](tests/direct) · [Submission](SUBMISSION.md)
 
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0xCc613896426DB178dad8A4347055Aab959a0ab16) · [Finalized proof](proofs/studionet.json) · [Hosted verification](https://github.com/mohammadisina1988-jpg/glyph-weave/actions/runs/49016501206)
+
 GlyphWeave builds an onchain coverage matrix from pinned Fontsource releases. A localization team can check a shared character set once, then compare deployable fallback bundles for individual pages or locales using contract reads.
 
 ```mermaid
@@ -45,6 +47,11 @@ The demo checks pinned versions of Amiri, Noto Sans, Noto Sans Arabic, Noto Sans
 
 Amiri and Noto Sans Arabic are required in both minimum loss-tolerant bundles for the smaller corpus. Noto Sans and Roboto can substitute for each other in that third slot.
 
+| Finalized transaction | Agree votes |
+| --- | ---: |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0x36fbdac8cf908b3d6afce406836a947afb6bfc0326338513f26c6adfe538a65a) | 3/5 |
+| [Publish coverage matrix](https://explorer-studio.genlayer.com/tx/0x3395f278afdc33351b8dbcc5ad63d82b535f7418284436a84e8cfa8268866ef2) | 3/5 |
+
 ## Reproduce
 
 ```sh
@@ -54,4 +61,7 @@ genvm-lint check contracts/glyph_weave.py
 python -m pytest tests/direct -q
 npm ci
 npm run preflight
+npm run verify
 ```
+
+`npm run verify` uses read-only requests to check the exact deployed source, transaction results, votes, stored matrix and both live projections against the independent solver. [GenVM lint and seven tests](https://github.com/mohammadisina1988-jpg/glyph-weave/actions/runs/49014743160)
