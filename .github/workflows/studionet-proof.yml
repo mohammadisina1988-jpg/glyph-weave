@@ -35,9 +35,10 @@ jobs:
       - name: Deploy and verify font coverage
         env:
           GLYPH_WEAVE_REVISION: ${{ inputs.revision }}
+          PRIOR_RUN: ${{ inputs.prior_run }}
         run: |
           git diff --exit-code "$GLYPH_WEAVE_REVISION" -- contracts/glyph_weave.py
-          if [ -f proofs/work/proof.json ]; then
+          if [ -n "$PRIOR_RUN" ]; then
             npm run prove -- --resume
           else
             npm run prove

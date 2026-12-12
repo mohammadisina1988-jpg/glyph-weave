@@ -148,7 +148,7 @@ for (const step of steps) {
     await save();
   }
   if (!entry?.hash) {
-    assert(!verify, "Proof is missing a transaction");
+    assert(!verify && !resume, "Journal is missing a submitted transaction");
     if (!entry) {
       entry = { label: step.label };
       journal.transactions.push(entry);
