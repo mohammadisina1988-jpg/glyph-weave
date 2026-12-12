@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.revision }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -36,6 +36,7 @@ jobs:
         env:
           GLYPH_WEAVE_REVISION: ${{ inputs.revision }}
         run: |
+          git diff --exit-code "$GLYPH_WEAVE_REVISION" -- contracts/glyph_weave.py
           if [ -f proofs/work/proof.json ]; then
             npm run prove -- --resume
           else

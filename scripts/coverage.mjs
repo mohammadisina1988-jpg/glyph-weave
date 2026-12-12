@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 
 const sample = "A Ω س अ";
-const fonts = ["amiri", "noto-sans", "noto-sans-arabic", "noto-sans-devanagari", "roboto"].map(id => `${id}@5.2.8`);
+const fonts = ["amiri", "noto-sans", "noto-sans-arabic", "noto-sans-devanagari", "roboto"].map(id => `${id}@5.2.8`).sort();
 export const sha = input => createHash("sha256").update(input).digest("hex");
 
 export function canonical(value) {
